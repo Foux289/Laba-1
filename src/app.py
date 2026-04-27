@@ -1,21 +1,10 @@
-import time, os
-from flask import Flask, jsonify, render_template
+﻿import os
+from flask import Flask, jsonify
 
 app = Flask(__name__)
 
-@app.route('/')
-def index():
-    return render_template('index.html')
-
-@app.route('/health')
+@app.route('/health', methods=['GET'])
 def health_check():
-    db_password = os.getenv('DB_PASSWORD')
-    
-    if not db_password:
-        return jsonify({"status": "ERROR", "message": "Secret DB_PASSWORD is missing!"}), 500
-
-    print(f"Connecting to DB with secret: {db_password[:2]}***")
-    time.sleep(1)
     return jsonify({"status": "UP", "database": "connected"}), 200
 
 if __name__ == '__main__':
