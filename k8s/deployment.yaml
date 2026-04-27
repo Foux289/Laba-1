@@ -1,0 +1,31 @@
+# deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-app-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: my-web-app
+  template:
+    metadata:
+      labels:
+        app: my-web-app
+    spec:
+      containers:
+      - name: web-app
+        image: my-secure-app:v1.0
+        ports:
+        - containerPort: 5000
+        securityContext: # minimum privilege
+          runAsNonRoot: true
+          allowPrivilegeEscalation: false
+      # обмеження ресурсів
+      resources:
+          requests:            # Скільки ресурсів гарантовано виділити при старті
+            memory: "128Mi"
+            cpu: "250m"
+          limits:              # Максимально допустима межа
+            memory: "256Mi"    # Якщо перевищить — контейнер буде перезапущено (OOMKilled)
+            cpu: "500m"        # Якщо перевищить — швидкість обробки буде обмежена (Throttling)

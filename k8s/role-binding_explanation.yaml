@@ -1,0 +1,13 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: read-pods-binding
+  namespace: default
+subjects:
+- kind: ServiceAccount   # Кому даємо права
+  name: my-app-sa        # Ім'я сервісного акаунта вашого додатка
+  namespace: default
+roleRef:                 # Яку роль прив'язуємо
+  kind: Role
+  name: pod-reader       # Має точно збігатися з metadata.name в Role вище
+  apiGroup: rbac.authorization.k8s.io

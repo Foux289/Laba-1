@@ -1,0 +1,9 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-all
+spec:
+  podSelector: {} # {} означає "всі поди в цьому namespace"
+  policyTypes:
+  - Ingress
+  - Egress
