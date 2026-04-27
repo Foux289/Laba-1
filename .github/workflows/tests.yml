@@ -1,0 +1,26 @@
+name: CI Protected Pipeline
+
+on:
+  pull_request: # ЗАВДАННЯ: Запускати при кожному PR
+    branches: [ "main" ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install tools
+        run: |
+          pip install .[test]
+          pip install flake8 bandit safety
+      - name: Run All Checks (SAST + Tests)
+        env:
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+        run: |
+          flake8 src/
+          bandit -r src/
+          pytest -v
